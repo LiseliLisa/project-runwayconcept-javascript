@@ -83,6 +83,13 @@ add_shortcode('runwayconcept-lszh-metar', function () {
         '1.0.0',
         true
     );
+    wp_enqueue_script(
+                    'ivao-runwayconcept-index',
+                    plugin_dir_url(__FILE__) . 'lszh_index.js',
+                    [],
+                    '1.0.0',
+                    true
+                );
 
     wp_enqueue_style(
         'ivao-runwayconcept',
@@ -102,6 +109,13 @@ add_shortcode('runwayconcept-lszh-wind', function () {
         '1.0.0',
         true
     );
+    wp_enqueue_script(
+                    'ivao-runwayconcept-index',
+                    plugin_dir_url(__FILE__) . 'lszh_index.js',
+                    [],
+                    '1.0.0',
+                    true
+                );
 
     wp_enqueue_style(
         'ivao-runwayconcept',
@@ -123,7 +137,7 @@ add_shortcode('runwayconcept-lszh-concept', function () {
     );
     wp_enqueue_script(
                 'ivao-runwayconcept-index',
-                plugin_dir_url(__FILE__) . 'index.js',
+                plugin_dir_url(__FILE__) . 'lszh_index.js',
                 [],
                 '1.0.0',
                 true
@@ -148,12 +162,12 @@ add_shortcode('runwayconcept-lszh-overview', function () {
         true
     );
     wp_enqueue_script(
-            'ivao-runwayconcept-index',
-            plugin_dir_url(__FILE__) . 'index.js',
-            [],
-            '1.0.0',
-            true
-        );
+                    'ivao-runwayconcept-index',
+                    plugin_dir_url(__FILE__) . 'lszh_index.js',
+                    [],
+                    '1.0.0',
+                    true
+                );
 
     wp_enqueue_style(
         'ivao-runwayconcept',
