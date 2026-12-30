@@ -90,7 +90,7 @@ add_shortcode('runwayconcept-lszh-metar', function () {
     );
 
     return '<div class="runwayconcept">
-                <p id="lszh-metar">Loading METAR...</p>
+                <p class="runwayconcept" id="lszh-metar">Loading METAR...</p>
             </div>';
 });
 
@@ -109,7 +109,7 @@ add_shortcode('runwayconcept-lszh-wind', function () {
     );
 
     return '<div class="runwayconcept">
-                <p id="lszh-wind">Loading wind...</p>
+                <p class="runwayconcept" id="lszh-wind">Loading wind...</p>
             </div>';
 });
 
@@ -121,6 +121,13 @@ add_shortcode('runwayconcept-lszh-concept', function () {
         '1.0.0',
         true
     );
+    wp_enqueue_script(
+                'ivao-runwayconcept-index',
+                plugin_dir_url(__FILE__) . 'index.js',
+                [],
+                '1.0.0',
+                true
+            );
 
     wp_enqueue_style(
         'ivao-runwayconcept',
@@ -128,6 +135,34 @@ add_shortcode('runwayconcept-lszh-concept', function () {
     );
 
     return '<div class="runwayconcept">
-                <p id="lszh-concept">Loading runway concept...</p>
+                <p class="runwayconcept" id="lszh-concept">Loading runway concept...</p>
+            </div>';
+});
+
+add_shortcode('runwayconcept-lszh-overview', function () {
+    wp_enqueue_script(
+        'ivao-runwayconcept-lszh-overview',
+        plugin_dir_url(__FILE__) . 'Airports/LSZH/lszh_overview.js',
+        [],
+        '1.0.0',
+        true
+    );
+    wp_enqueue_script(
+            'ivao-runwayconcept-index',
+            plugin_dir_url(__FILE__) . 'index.js',
+            [],
+            '1.0.0',
+            true
+        );
+
+    wp_enqueue_style(
+        'ivao-runwayconcept',
+        plugin_dir_url(__FILE__) . 'main.css'
+    );
+
+    return '<div class="runwayconcept" id="lszh-overview">
+                <p class="runwayconcept" id="lszh-overview-metar">Loading metar...</p>
+                <p class="runwayconcept" id="lszh-overview-infos">Loading infos...</p>
+                <p class="runwayconcept" id="lszh-overview-concept">Loading runway concept...</p>
             </div>';
 });

@@ -1,11 +1,3 @@
-const CONCEPT = {
-    Moring: "Moring",
-    Day: "Day",
-    Evening: "Evening",
-    AltMoring: "Alternative Moring",
-    AltDay: "Alternative Day",
-    AltEvening: "Alternative Evening",
-}
 
 async function get_METAR() {
     const response = await fetch(
@@ -61,7 +53,7 @@ function headwind(runway,direction,speed){
 function time_component(isWeekend, hour){
     if (!isWeekend) {
         if (hour < 7){
-            return CONCEPT.Moring;
+            return CONCEPT.Morning;
         } else if (hour < 21){
             return CONCEPT.Day;
         }else {
@@ -69,7 +61,7 @@ function time_component(isWeekend, hour){
         }
     } else {
         if (hour < 9){
-            return CONCEPT.Moring;
+            return CONCEPT.Morning;
         } else if (hour < 20){
             return CONCEPT.Day;
         } else {
@@ -85,12 +77,12 @@ async function eval_concept(time_comp){
         let speed = airport.wspd;
 
         switch (time_comp) {
-            case CONCEPT.Moring: {
+            case CONCEPT.Morning: {
                 if (headwind(34,direction,speed) < -5) {
                     if (headwind(28,direction,speed) < -10) return CONCEPT.AltDay;
                     return CONCEPT.Day
-                };
-                return CONCEPT.Moring;
+                }
+                return CONCEPT.Morning;
             }
             case CONCEPT.Day: {
                 if (headwind(28,direction,speed) < -10) return CONCEPT.AltDay;
@@ -102,7 +94,6 @@ async function eval_concept(time_comp){
             }
             default: throw new Error("Error: time_comp not supported")
         }
-
     } catch (error){
         console.error(error);
     }
