@@ -15,4 +15,5 @@ define('IVAO_RC_URL', plugin_dir_url(__FILE__));
 define('IVAO_RC_VERSION', '1.0.0');
 
 require_once IVAO_RC_PATH . 'Includes/rest-api.php';
-require_once IVAO_RC_PATH . 'Includes/shortcodes.php';
+require_once IVAO_RC_PATH . 'Includes/shortcodes_lszh.php';
+require_once IVAO_RC_PATH . 'Includes/shortcodes_lsgg.php';

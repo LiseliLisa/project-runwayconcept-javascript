@@ -1,0 +1,62 @@
+#lsgg-overview {
+    background-color: var(--ivao-blue);
+    color: white;
+    border-radius: 20px;
+    display: grid;
+    padding: 1vw;
+    overflow: visible;
+}
+
+#lsgg-overview > p {
+    flex-flow: row;
+    font-size: 1vw;
+    margin: 0.5vw 0;
+}
+
+#lsgg-overview-metar {
+    font-weight: bold;
+}
+
+#lsgg-overview-concept-box {
+    display: inline-flex;
+    position: relative;
+    width: fit-content;
+    justify-self: start;
+}
+
+#lsgg-overview-concept-box:hover {
+    cursor: pointer;
+}
+
+#lsgg-overview-disclaimer {
+    display: none;
+    position: absolute;
+    bottom: calc(-25% - 2px);
+    left: calc(220% + 12px);
+    transform: translateX(-50%);
+    width: max-content;
+    padding: 8px 12px;
+    background-color: var(--ivao-light-blue);
+    color: var(--ivao-grey);
+    border-radius: 6px;
+    text-align: center;
+    white-space: nowrap;
+    z-index: 10;
+    pointer-events: none;
+}
+
+#lsgg-overview-concept-box:hover #lsgg-overview-disclaimer {
+    display: block;
+    transition: opacity 200ms ease-in-out;
+}
+
+#lsgg-overview-disclaimer::after {
+    content: "";
+    position: absolute;
+    right: 100%;
+    top: 50%;
+    transform: translateX(-50%);
+    rotate: 90deg;
+    border: 6px solid transparent;
+    border-top-color: var(--ivao-light-blue);
+}

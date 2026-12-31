@@ -46,6 +46,11 @@ function time(){
 function headwind(runway,direction,speed){
     rwy_headings = {
         28: 273,
+        14: 140,
+        16: 160,
+        32: 320,
+        34: 340,
+        10: 110,
     }
 
     const angle = direction - rwy_headings[runway];
