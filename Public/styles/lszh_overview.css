@@ -1,0 +1,60 @@
+#lszh-overview {
+    background-color: var(--ivao-blue);
+    color: white;
+    border-radius: 20px;
+    display: grid;
+    padding: 1vw;
+    overflow: visible;
+}
+
+#lszh-overview > p {
+    flex-flow: row;
+    font-size: 1vw;
+    margin: 0.5vw 0;
+}
+
+#lszh-overview-metar {
+    font-weight: bold;
+}
+
+#lszh-overview-concept-box {
+    display: inline-flex;
+    position: relative;
+    width: fit-content;
+    justify-self: start;
+}
+
+#lszh-overview-concept-box:hover {
+    cursor: help;
+}
+
+#lszh-overview-disclaimer {
+    display: none;
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    padding: 8px 12px;
+    background-color: var(--ivao-grey);
+    color: white;
+    border-radius: 6px;
+    text-align: center;
+    white-space: nowrap;
+    z-index: 10;
+    pointer-events: none;
+}
+
+#lszh-overview-concept-box:hover #lszh-overview-disclaimer {
+    display: block;
+}
+
+#lszh-overview-disclaimer::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 6px solid transparent;
+    border-top-color: var(--ivao-grey);
+}
