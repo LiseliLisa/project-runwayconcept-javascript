@@ -1,10 +1,13 @@
 :root {
     --ivao-blue: #0D2C99;
+    --ivao-light-blue: #3C55AC;
     --ivao-grey: #D7D7DC;
+    --ivao-info-blue: #7EA2D6;
+    --ivao-font-family: 'Poppins', sans-serif;
 }
 .runwayconcept {
     margin: 0; !important;
     padding: 0; !important;
-    font-family: 'Poppins', sans-serif; !important;
+    font-family: var(--ivao-font-family); !important;
 }
 

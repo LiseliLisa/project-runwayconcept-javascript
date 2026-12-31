@@ -25,19 +25,19 @@
 }
 
 #lszh-overview-concept-box:hover {
-    cursor: help;
+    cursor: pointer;
 }
 
 #lszh-overview-disclaimer {
     display: none;
     position: absolute;
-    bottom: calc(100% + 8px);
-    left: 50%;
+    bottom: calc(-25% - 2px);
+    left: calc(200% + 12px);
     transform: translateX(-50%);
     width: max-content;
     padding: 8px 12px;
-    background-color: var(--ivao-grey);
-    color: white;
+    background-color: var(--ivao-light-blue);
+    color: var(--ivao-grey);
     border-radius: 6px;
     text-align: center;
     white-space: nowrap;
@@ -47,14 +47,16 @@
 
 #lszh-overview-concept-box:hover #lszh-overview-disclaimer {
     display: block;
+    transition: opacity 200ms ease-in-out;
 }
 
 #lszh-overview-disclaimer::after {
     content: "";
     position: absolute;
-    top: 100%;
-    left: 50%;
+    right: 100%;
+    top: 50%;
     transform: translateX(-50%);
+    rotate: 90deg;
     border: 6px solid transparent;
-    border-top-color: var(--ivao-grey);
+    border-top-color: var(--ivao-light-blue);
 }
