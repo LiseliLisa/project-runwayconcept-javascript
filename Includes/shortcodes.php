@@ -34,11 +34,9 @@ add_shortcode('runwayconcept-lszh-metar', function () {
 
     ivao_enqueue_lszh_assets();
 
-    return '<div class="runwayconcept">
-                <p class="runwayconcept" id="lszh-metar">
-                    Loading METAR...
-                </p>
-            </div>';
+    return file_get_contents(
+                    IVAO_RC_PATH . 'Templates/LSZH/lszh_metar.html'
+                );
 });
 
 // LSZH Wind
@@ -53,11 +51,9 @@ add_shortcode('runwayconcept-lszh-wind', function () {
 
     ivao_enqueue_lszh_assets();
 
-    return '<div class="runwayconcept">
-                <p class="runwayconcept" id="lszh-wind">
-                    Loading wind...
-                </p>
-            </div>';
+    return file_get_contents(
+                IVAO_RC_PATH . 'Templates/LSZH/lszh_wind.html'
+            );
 });
 
 // LSZH Runway Concept
@@ -72,11 +68,9 @@ add_shortcode('runwayconcept-lszh-concept', function () {
 
     ivao_enqueue_lszh_assets();
 
-    return '<div class="runwayconcept">
-                <p class="runwayconcept" id="lszh-concept">
-                    Loading runway concept...
-                </p>
-            </div>';
+    return file_get_contents(
+            IVAO_RC_PATH . 'Templates/LSZH/lszh_concept.html'
+        );
 });
 
 // LSZH Overview
