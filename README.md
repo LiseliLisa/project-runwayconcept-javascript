@@ -1,9 +1,21 @@
 # Runway Concept Plugin for WordPress
 
 ## Shortcodes:
+### [runwayconcept-lszh-overview]
+Displays an overview of:
+- METAR
+- QNH
+- WIND
+- Recommended Concept
 
-[runwayconcept-lszh-metar]
+### [runwayconcept-lszh-metar]
+Displays the latest METAR (raw format) from LSZH
 
-[runwayconcept-lszh-wind]
+### [runwayconcept-lszh-wind]
+Displays the windspeed (incl. gust) and wind direction at LSZH
 
-[runwayconcept-lszh-concept]
+### [runwayconcept-lszh-concept]
+Displays the recommended runway concept for LSZH based on:
+- Weekday (excl. Holidays)
+- Local Time
+- Tailwind factor
