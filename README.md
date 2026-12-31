@@ -19,3 +19,6 @@ Displays the recommended runway concept for LSZH based on:
 - Weekday (excl. Holidays)
 - Local Time
 - Tailwind factor
+
+
+PS: You can replace "lszh" with "lsgg" to get the same results but for Geneva
