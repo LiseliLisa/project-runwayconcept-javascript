@@ -24,6 +24,7 @@ function ivao_enqueue_lszh_assets() {
 
 // LSZH METAR
 add_shortcode('runwayconcept-lszh-metar', function () {
+    ivao_enqueue_lszh_assets();
     wp_enqueue_script(
         'ivao-runwayconcept-lszh-metar',
         IVAO_RC_URL . 'Airports/LSZH/lszh_metar.js',
@@ -32,8 +33,6 @@ add_shortcode('runwayconcept-lszh-metar', function () {
         true
     );
 
-    ivao_enqueue_lszh_assets();
-
     return file_get_contents(
                     IVAO_RC_PATH . 'Templates/LSZH/lszh_metar.html'
                 );
@@ -41,6 +40,7 @@ add_shortcode('runwayconcept-lszh-metar', function () {
 
 // LSZH Wind
 add_shortcode('runwayconcept-lszh-wind', function () {
+    ivao_enqueue_lszh_assets();
     wp_enqueue_script(
         'ivao-runwayconcept-lszh-wind',
         IVAO_RC_URL . 'Airports/LSZH/lszh_wind.js',
@@ -49,8 +49,6 @@ add_shortcode('runwayconcept-lszh-wind', function () {
         true
     );
 
-    ivao_enqueue_lszh_assets();
-
     return file_get_contents(
                 IVAO_RC_PATH . 'Templates/LSZH/lszh_wind.html'
             );
@@ -58,6 +56,7 @@ add_shortcode('runwayconcept-lszh-wind', function () {
 
 // LSZH Runway Concept
 add_shortcode('runwayconcept-lszh-concept', function () {
+    ivao_enqueue_lszh_assets();
     wp_enqueue_script(
         'ivao-runwayconcept-lszh-concept',
         IVAO_RC_URL . 'Airports/LSZH/lszh_concept.js',
@@ -66,8 +65,6 @@ add_shortcode('runwayconcept-lszh-concept', function () {
         true
     );
 
-    ivao_enqueue_lszh_assets();
-
     return file_get_contents(
             IVAO_RC_PATH . 'Templates/LSZH/lszh_concept.html'
         );
@@ -75,6 +72,7 @@ add_shortcode('runwayconcept-lszh-concept', function () {
 
 // LSZH Overview
 add_shortcode('runwayconcept-lszh-overview', function () {
+    ivao_enqueue_lszh_assets();
     wp_enqueue_script(
         'ivao-runwayconcept-lszh-overview',
         IVAO_RC_URL . 'Airports/LSZH/lszh_overview.js',
@@ -82,8 +80,6 @@ add_shortcode('runwayconcept-lszh-overview', function () {
         IVAO_RC_VERSION,
         true
     );
-
-    ivao_enqueue_lszh_assets();
 
     wp_enqueue_style(
         'ivao-runwayconcept-overview',
