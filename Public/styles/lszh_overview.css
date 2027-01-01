@@ -1,16 +1,18 @@
 #lszh-overview {
+    position: relative;
     background-color: var(--ivao-blue);
     color: white;
     border-radius: 20px;
     display: grid;
     padding: 1vw;
     overflow: visible;
+
 }
 
 #lszh-overview > p {
     flex-flow: row;
     font-size: 1vw;
-    margin: 0.5vw 0;
+    margin: 0.5vw 1vw;
 }
 
 #lszh-overview-metar {
@@ -59,4 +61,28 @@
     rotate: 90deg;
     border: 6px solid transparent;
     border-top-color: var(--ivao-light-blue);
+}
+
+#lszh-overview-reload{
+    position: absolute;
+    font-size: 3vw;
+    right: 1vw;
+    top: -1vw;
+}
+#lszh-overview-reload:hover {
+    cursor: pointer;
+}
+
+#lszh-overview-reload.loading {
+    animation: reload-spin 1s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes reload-spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
 }
