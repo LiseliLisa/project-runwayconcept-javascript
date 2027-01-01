@@ -86,21 +86,22 @@ async function eval_concept(time_comp){
 
         switch (time_comp) {
             case CONCEPT.Morning: {
-                if (headwind(34,direction,speed) < -5) {
-                    if (headwind(28,direction,speed) < -10) return CONCEPT.AltDay;
+                if (headwind(34,direction,speed).headwind < -5) {
+                    if (headwind(28,direction,speed).headwind < -10) return CONCEPT.AltDay;
                     return CONCEPT.Day
                 }
                 return CONCEPT.Morning;
             }
             case CONCEPT.Day: {
-                if (headwind(28,direction,speed) < -10) return CONCEPT.AltDay;
-                if (headwind(14,direction,speed) < -14) return CONCEPT.Evening;
+                if (headwind(28,direction,speed).headwind < -10) return CONCEPT.AltDay;
+                if (headwind(14,direction,speed).headwind < -14) return CONCEPT.Evening;
+                if (Math.abs(headwind(14,direction,speed).crosswind) > 8) return CONCEPT.Evening;
                 return CONCEPT.Day
             }
             case CONCEPT.Evening: {
                 return CONCEPT.Evening
             }
-            default: throw new Error("Error: time_comp not supported")
+            default: new Error("Error: time_comp not supported")
         }
     } catch (error){
         console.error(error);
