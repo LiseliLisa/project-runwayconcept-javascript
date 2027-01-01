@@ -16,8 +16,8 @@ async function get_METAR() {
 }
 function headwind(runway,direction,speed){
     rwy_headings = {
-        22: 220,
-        4: 40,
+        22: 223,
+        4: 43,
     }
 
     const angle = direction - rwy_headings[runway];

@@ -46,11 +46,11 @@ function time(){
 function headwind(runway,direction,speed){
     rwy_headings = {
         28: 273,
-        14: 140,
-        16: 160,
-        32: 320,
-        34: 340,
-        10: 110,
+        14: 134,
+        16: 152,
+        32: 314,
+        34: 332,
+        10: 93,
     }
 
     const angle = direction - rwy_headings[runway];
@@ -86,21 +86,22 @@ async function eval_concept(time_comp){
 
         switch (time_comp) {
             case CONCEPT.Morning: {
-                if (headwind(34,direction,speed) < -5) {
-                    if (headwind(28,direction,speed) < -10) return CONCEPT.AltDay;
+                if (headwind(34,direction,speed).headwind < -5) {
+                    if (headwind(28,direction,speed).headwind < -10) return CONCEPT.AltDay;
                     return CONCEPT.Day
                 }
                 return CONCEPT.Morning;
             }
             case CONCEPT.Day: {
-                if (headwind(28,direction,speed) < -10) return CONCEPT.AltDay;
-                if (headwind(14,direction,speed) < -14) return CONCEPT.Evening;
+                if (headwind(28,direction,speed).headwind < -10) return CONCEPT.AltDay;
+                if (headwind(14,direction,speed).headwind < -14) return CONCEPT.Evening;
+                if (Math.abs(headwind(14,direction,speed).crosswind) > 8) return CONCEPT.Evening;
                 return CONCEPT.Day
             }
             case CONCEPT.Evening: {
                 return CONCEPT.Evening
             }
-            default: throw new Error("Error: time_comp not supported")
+            default: new Error("Error: time_comp not supported")
         }
     } catch (error){
         console.error(error);
