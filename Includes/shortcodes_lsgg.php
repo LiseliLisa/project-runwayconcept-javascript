@@ -83,7 +83,7 @@ add_shortcode('runwayconcept-lsgg-overview', function () {
 
     wp_enqueue_style(
         'ivao-runwayconcept-overview',
-        IVAO_RC_URL . 'Public/styles/lsgg_overview.css',
+        IVAO_RC_URL . 'Public/styles/overview.css',
         ['ivao-runwayconcept-main'],
         IVAO_RC_VERSION
     );

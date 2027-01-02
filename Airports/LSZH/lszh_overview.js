@@ -1,5 +1,5 @@
 async function init_LSZH_OVERVIEW() {
-    const reloadButton = document.getElementById("lszh-overview-reload");
+    const reloadButton = document.getElementById("overview-reload");
     reloadButton.classList.add("loading");
     try {
         const airport = await get_METAR();
@@ -16,11 +16,9 @@ async function init_LSZH_OVERVIEW() {
             )
         );
 
-        document.getElementById("lszh-overview-metar").textContent = airport.rawOb;
-
-        document.getElementById("lszh-overview-infos").textContent = infos;
-
-        document.getElementById("lszh-overview-concept").textContent = response + " Concept";
+        document.getElementById("overview-metar").textContent = airport.rawOb;
+        document.getElementById("overview-infos").textContent = infos;
+        document.getElementById("overview-concept").textContent = response + " Concept";
 
     } catch (error) {
         console.error(error);
@@ -29,7 +27,7 @@ async function init_LSZH_OVERVIEW() {
     }
 }
 
-init_LSZH_OVERVIEW();
+init_LSZH_OVERVIEW().then();
 
-document.getElementById("lszh-overview-reload")
+document.getElementById("overview-reload")
     .addEventListener("click", init_LSZH_OVERVIEW);
