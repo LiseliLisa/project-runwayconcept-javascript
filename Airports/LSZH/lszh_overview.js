@@ -1,28 +1,33 @@
-async function get_METAR() {
-    const response = await fetch(
-        `/wp-json/runwayconcept/v1/metar/LSZH`
-    );
-
-    if (!response.ok) {
-        throw new Error(`API error: ${response.status}`);
-    }
-
-    return await response.json();
-}
-
-async function init() {
+async function init_LSZH_OVERVIEW() {
+    const reloadButton = document.getElementById("overview-reload");
+    reloadButton.classList.add("loading");
     try {
         const airport = await get_METAR();
-        let infos = 'Q'+airport.altim+' '+airport.wdir+'° / '+airport.wspd+' kts';
 
-        const response = await eval_concept(time_component(time().isWeekend,time().hour))
+        let infos = 'Q' + airport.altim + ' ' +
+            airport.wdir + '° / ' + airport.wspd + ' kts';
 
-        document.getElementById("lszh-overview-metar").textContent = airport.rawOb;
-        document.getElementById("lszh-overview-infos").textContent = infos;
-        document.getElementById("lszh-overview-concept").textContent = response + " Concept";
+        const currentTime = time();
+
+        const response = await eval_concept(
+            time_component(
+                currentTime.isWeekend,
+                currentTime.hour
+            )
+        );
+
+        document.getElementById("overview-metar").textContent = airport.rawOb;
+        document.getElementById("overview-infos").textContent = infos;
+        document.getElementById("overview-concept").textContent = response + " Concept";
+
     } catch (error) {
         console.error(error);
+    }finally {
+        reloadButton.classList.remove("loading");
     }
 }
 
-init();
+init_LSZH_OVERVIEW().then();
+
+document.getElementById("overview-reload")
+    .addEventListener("click", init_LSZH_OVERVIEW);

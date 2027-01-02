@@ -10,7 +10,9 @@ async function get_METAR() {
     return await response.json();
 }
 
-async function init() {
+async function init_LSGG_OVERVIEW() {
+    const reloadButton = document.getElementById("overview-reload");
+    reloadButton.classList.add("loading");
     try {
         const airport = await get_METAR();
         let wdir = airport.wdir;
@@ -18,16 +20,21 @@ async function init() {
         let infos = 'Q'+airport.altim+' '+airport.wdir+'° / '+airport.wspd+' kts';
 
         const rwy22 = await headwind(22,wdir,wspd)
-        const rwy04 = await headwind(4,wspd,wspd)
+        //const rwy04 = await headwind(4,wspd,wspd)
 
-        const response = rwy22.headwind < -8 ? CONCEPT.rwy22 : CONCEPT.rwy04;
+        const response = rwy22.headwind < -8 ? CONCEPT.rwy04 : CONCEPT.rwy22;
 
-        document.getElementById("lsgg-overview-metar").textContent = airport.rawOb;
-        document.getElementById("lsgg-overview-infos").textContent = infos;
-        document.getElementById("lsgg-overview-concept").textContent = response;
+        document.getElementById("overview-metar").textContent = airport.rawOb;
+        document.getElementById("overview-infos").textContent = infos;
+        document.getElementById("overview-concept").textContent = response;
     } catch (error) {
         console.error(error);
+    }finally {
+        reloadButton.classList.remove("loading");
     }
 }
 
-init();
+init_LSGG_OVERVIEW().then();
+
+document.getElementById("overview-reload")
+    .addEventListener("click", init_LSGG_OVERVIEW);
