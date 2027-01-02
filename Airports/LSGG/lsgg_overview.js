@@ -22,7 +22,7 @@ async function init_LSGG_OVERVIEW() {
         const rwy22 = await headwind(22,wdir,wspd)
         //const rwy04 = await headwind(4,wspd,wspd)
 
-        const response = rwy22.headwind < -8 ? CONCEPT.rwy22 : CONCEPT.rwy04;
+        const response = rwy22.headwind < -8 ? CONCEPT.rwy04 : CONCEPT.rwy22;
 
         document.getElementById("overview-metar").textContent = airport.rawOb;
         document.getElementById("overview-infos").textContent = infos;
