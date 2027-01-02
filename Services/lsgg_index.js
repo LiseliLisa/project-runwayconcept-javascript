@@ -20,7 +20,7 @@ function headwind(runway,direction,speed){
         4: 43,
     }
 
-    const angle = direction - rwy_headings[runway];
+    const angle = (direction - rwy_headings[runway]) * Math.PI / 180;
     const crosswind = speed * Math.sin(angle);
     const headwind = speed * Math.cos(angle);
 

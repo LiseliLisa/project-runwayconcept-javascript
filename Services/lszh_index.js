@@ -53,7 +53,7 @@ function headwind(runway,direction,speed){
         10: 93,
     }
 
-    const angle = direction - rwy_headings[runway];
+    const angle = (direction - rwy_headings[runway]) * Math.PI / 180;
     const crosswind = speed * Math.sin(angle);
     const headwind = speed * Math.cos(angle);
 
@@ -69,7 +69,7 @@ function time_component(isWeekend, hour){
             return CONCEPT.Evening;
         }
     } else {
-        if (hour < 9 && hour <= 4){
+        if (hour < 9 && hour >= 4){
             return CONCEPT.Morning;
         } else if (hour < 20 && hour >= 9){
             return CONCEPT.Day;
